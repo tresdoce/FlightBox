@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlightBox · Descargas</title>
+<meta name="description" content="Descargá la última versión de FlightBoxOS y la guía de uso del FlightBox.">
+<link rel="icon" href="icono.png?v=1.0.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e13;--card:#151922;--ring:#262d3a;--ink:#eef1f5;--mut:#9aa4b2;--cy:#3fc1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--cy)}
+/* Barra de arriba */
+.nav{position:sticky;top:0;z-index:10;background:rgba(12,14,19,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ring)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 19px 'Space Grotesk',Inter,sans-serif}
+.brand img{width:30px;height:30px;border-radius:8px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{position:relative;color:var(--mut);text-decoration:none;font-size:15px;padding:6px 0;transition:color .2s}.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--cy);transform:scaleX(0);transition:transform .25s}
+.links a.on::after{transform:scaleX(1)}
+@media (max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px;gap:8px}
+.btn[disabled],.btn.pri[disabled]{background:#1d2330;color:#6f7a8a;border:1px solid var(--ring);cursor:not-allowed}
+.soon{font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#262d3a;color:var(--mut);padding:4px 7px;border-radius:999px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ring)}
+.hero img{display:block;width:100%;max-width:1100px;height:auto;margin:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+main{max-width:980px;margin:auto;padding:40px 20px 64px;display:grid;gap:24px}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;margin:0 0 12px}
+.lead{color:var(--mut);margin:8px 0 0;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--cy);color:#06141c}.btn.sec{border:1px solid var(--ring);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.meta{color:var(--mut);font-size:14px;margin:0}
+.ttl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--cy);background:rgba(63,193,255,.12);border:1px solid rgba(63,193,255,.35);border-radius:999px;padding:5px 10px;letter-spacing:.02em}
+ol{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:0 20px 40px}
+.back{display:inline-block;margin-bottom:14px;color:var(--mut);text-decoration:none;font-size:14px}.back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icono.png?v=1.0.0" alt="">FlightBox</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="./#que-es">Qué es</a>
+      <a href="./#como-funciona">Cómo funciona</a>
+      <a href="./#pantallas">Qué muestra</a>
+      <a href="./#preguntas">Preguntas</a>
+      <a class="on" href="descargas.html" aria-current="page">Descargas</a>
+    </nav>
+    <button class="btn pri sm" disabled title="Muy pronto">Comprar <span class="soon">Pronto</span></button>
+  </div>
+</header>
+<div class="hero"><img src="header.png?v=1.0.0" alt="FlightBox: las aeronaves que pasan sobre tu casa, en tu escritorio"></div>
+<main>
+  <section>
+    <a class="back" href="./">← Volver a FlightBox</a>
+    <h1>Descargas</h1>
+    <p class="lead">El FlightBox se actualiza solo, una vez por día. Acá podés bajar la última versión de FlightBoxOS para instalarla con una microSD y la guía de uso para imprimir.</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2 class="ttl">FlightBoxOS <span class="badge">v1.0.0</span></h2>
+      <p class="meta">Publicada el 03/12/2026</p>
+      <a class="btn pri" href="https://github.com/tresdoce/FlightBox/releases/download/v1.0.0/flightboxos.bin" download>Descargar flightboxos.bin</a>
+      <a class="meta" href="https://github.com/tresdoce/FlightBox/releases">Ver todas las versiones</a>
+    </div>
+    <div class="card">
+      <h2>Guía de uso</h2>
+      <p class="meta">Primeros pasos, uso diario y mantenimiento. 2 páginas A4.</p>
+      <a class="btn sec" href="guia-flightbox.pdf?v=1.0.0">Abrir la guía (PDF)</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Actualizar con una microSD</h2>
+    <ol>
+      <li>Bajá <b>flightboxos.bin</b> desde el botón de arriba.</li>
+      <li>Copialo a una microSD (formato FAT32), suelto, sin carpetas y con ese nombre exacto.</li>
+      <li>Apagá el FlightBox: desenchufalo y poné el interruptor en apagado.</li>
+      <li>Corré la tapa de atrás hacia abajo y poné la tarjeta.</li>
+      <li>Prendelo. Aparece «Actualizando desde SD» con una barra: no lo desenchufes.</li>
+      <li>Se reinicia solo con la versión nueva.</li>
+    </ol>
+  </section>
+</main>
+<footer><a href="./">FlightBox</a> · FlightBoxOS v1.0.0</footer>
+</body>
+</html>

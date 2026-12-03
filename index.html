@@ -3,63 +3,346 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlightBox · Descargas</title>
-<meta name="description" content="Descargá la última versión del FlightBox y la guía de uso.">
-<link rel="icon" href="icono.png">
+<title>FlightBox · Aeronaves sobre tu casa, en tu escritorio</title>
+<meta name="description" content="FlightBox es un radar de escritorio: una pantalla chica que muestra las aeronaves que pasan cerca, con ruta, aerolínea, foto, altitud y el clima del aeropuerto.">
+<meta property="og:title" content="FlightBox">
+<meta property="og:description" content="Las aeronaves que pasan sobre tu casa, en tu escritorio.">
+<meta property="og:image" content="img/producto.jpg">
+<link rel="icon" href="icono.png?v=1.0.0">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0e13;--card:#151922;--ring:#262d3a;--ink:#eef1f5;--mut:#9aa4b2;--cy:#3fc1ff}
+:root{--bg:#0c0e13;--card:#151922;--ring:#262d3a;--ink:#eef1f5;--mut:#9aa4b2;--cy:#3fc1ff;--cy2:rgba(63,193,255,.12)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--cy)}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ring)}
-.hero img{display:block;width:100%;max-width:1100px;height:auto;margin:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
-main{max-width:980px;margin:auto;padding:40px 20px 64px;display:grid;gap:24px}
-h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
-h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;margin:0 0 12px}
-.lead{color:var(--mut);margin:8px 0 0;max-width:60ch}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
-.btn.pri{background:var(--cy);color:#06141c}.btn.sec{border:1px solid var(--ring);color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+
+/* Barra de arriba */
+.nav{position:sticky;top:0;z-index:10;background:rgba(12,14,19,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ring)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 19px 'Space Grotesk',Inter,sans-serif}
+.brand img{width:30px;height:30px;border-radius:8px}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{position:relative;color:var(--mut);text-decoration:none;font-size:15px;padding:6px 0;transition:color .2s}.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--cy);transform:scaleX(0);transition:transform .25s}
+.links a.on::after{transform:scaleX(1)}
+section.blk{scroll-margin-top:64px}
+@media (max-width:760px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.pri{background:var(--cy);color:#06141c}
+.btn.sec{background:transparent;border:1px solid var(--ring);color:var(--ink)}
 .btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
-.meta{color:var(--mut);font-size:14px;margin:0}
-ol{margin:0;padding-left:20px;display:grid;gap:6px}
-footer{color:var(--mut);font-size:14px;text-align:center;padding:0 20px 40px}
+.btn[disabled]{background:#1d2330;color:#6f7a8a;border:1px solid var(--ring);cursor:not-allowed}
+.soon{font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#262d3a;color:var(--mut);padding:4px 7px;border-radius:999px}
+
+/* Portada */
+.hero{padding-top:72px;padding-bottom:40px;text-align:center}
+.eyebrow{display:inline-block;color:var(--cy);background:var(--cy2);border:1px solid rgba(63,193,255,.3);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(14px,calc((100vw - 40px) / 19.5),60px);margin:20px auto 0;letter-spacing:-.01em}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .lead{color:var(--mut);font-size:clamp(17px,2vw,19px);max-width:56ch;margin:18px auto 0}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.photo{margin:48px auto 0;border-radius:24px;overflow:hidden;border:1px solid var(--ring);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.photo img{width:100%;height:auto}
+
+/* Secciones */
+section.blk{padding:72px 0;border-top:1px solid var(--ring)}
+.kicker{color:var(--cy);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.blk h2{font-size:clamp(28px,4vw,40px);max-width:22ch}
+.blk .sub{color:var(--mut);max-width:60ch;margin:14px 0 0;font-size:17px}
+.grid{display:grid;gap:16px;margin-top:36px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:24px}
+.card h3{font-size:19px;margin:14px 0 6px}
+.card p{color:var(--mut);margin:0}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--cy2);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--cy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{width:36px;height:36px;border-radius:50%;background:var(--cy);color:#06141c;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif}
+
+/* Pantallas (slide) */
+.blk h2.two{max-width:none;font-size:clamp(14px,calc((100vw - 40px) / 19),40px)}
+.blk h2.two span{display:block;white-space:nowrap}
+.slider{margin-top:36px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px;outline:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:18px}
+.track .shot{flex:0 0 min(88%,720px);scroll-snap-align:start}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--ring);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.arrow svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrow:disabled{opacity:.35;cursor:default}
+.arrow:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.dots{display:flex;gap:8px}
+.dots button{width:8px;height:8px;padding:0;border-radius:999px;border:0;background:#3a4253;cursor:pointer;transition:width .25s,background .25s}
+.dots button[aria-selected="true"]{width:24px;background:var(--cy)}
+.shot{background:var(--card);border:1px solid var(--ring);border-radius:18px;overflow:hidden}
+.shot img{width:100%;height:auto;background:#0c0e13}
+.shot div{padding:16px 20px 20px}
+.shot h3{font-size:18px;margin:0 0 4px}
+.shot p{color:var(--mut);margin:0;font-size:15px}
+
+/* Celular */
+.split{display:grid;gap:40px;align-items:center;grid-template-columns:1fr;margin-top:36px}
+@media (min-width:860px){.split{grid-template-columns:340px 1fr}}
+.phone{max-width:300px;margin:auto;border-radius:34px;border:8px solid #1d2330;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.list li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.list b{display:block;font-size:17px}
+.list span{color:var(--mut)}
+
+/* Comprar */
+.buy{display:grid;gap:28px;align-items:center;grid-template-columns:1fr;background:linear-gradient(135deg,#132131,#151922 60%);border:1px solid var(--ring);border-radius:24px;padding:36px;margin-top:36px}
+@media (min-width:860px){.buy{grid-template-columns:1.2fr 1fr}}
+.buy ul{margin:16px 0 0;padding-left:20px;color:var(--mut);display:grid;gap:6px}
+.price{font:700 34px 'Space Grotesk',sans-serif}
+.buy .side{display:grid;gap:12px;justify-items:start}
+.buy .note{color:var(--mut);font-size:14px;margin:0}
+
+/* Preguntas */
+details{background:var(--card);border:1px solid var(--ring);border-radius:14px;padding:18px 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cy);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin:10px 0 0}
+.faq{margin-top:36px}
+
+footer{border-top:1px solid var(--ring);padding:36px 0 48px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:18px}
+footer a{color:var(--mut)}footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="hero"><img src="header.png" alt="FlightBox: las aeronaves que pasan sobre tu casa, en tu escritorio"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icono.png?v=1.0.0" alt="">FlightBox</a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#que-es">Qué es</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#pantallas">Qué muestra</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="descargas.html">Descargas</a>
+    </nav>
+    <button class="btn pri sm" disabled title="Muy pronto">Comprar <span class="soon">Pronto</span></button>
+  </div>
+</header>
+
 <main>
-  <section>
-    <h1>Descargas</h1>
-    <p class="lead">El FlightBox se actualiza solo, una vez por día. Acá podés bajar la última versión para instalarla con una microSD y la guía de uso para imprimir.</p>
-  </section>
-  <section class="grid">
-    <div class="card">
-      <h2>Última versión</h2>
-      <p class="meta">Versión <b>1.0.0</b> · publicada el 03/12/2026</p>
-      <a class="btn pri" href="https://github.com/tresdoce/FlightBox/releases/download/v1.0.0/flightbox.bin" download>Descargar flightbox.bin</a>
-      <a class="meta" href="https://github.com/tresdoce/FlightBox/releases">Ver todas las versiones</a>
+  <div class="wrap hero">
+    <span class="eyebrow">Radar de escritorio</span>
+    <h1><span>Las aeronaves que pasan sobre tu casa,</span> <span>en tu escritorio.</span></h1>
+    <p class="lead">FlightBox es una pantalla chica que muestra en vivo las aeronaves que vuelan cerca: de dónde vienen, a dónde van, a qué altura y qué aeronave es. Se configura desde el celular y se actualiza solo.</p>
+    <div class="cta">
+      <button class="btn pri" disabled>Comprar <span class="soon">Muy pronto</span></button>
+      <a class="btn sec" href="#como-funciona">Ver cómo funciona</a>
     </div>
-    <div class="card">
-      <h2>Guía de uso</h2>
-      <p class="meta">Primeros pasos, uso diario y mantenimiento. 2 páginas A4.</p>
-      <a class="btn sec" href="guia-flightbox.pdf">Abrir la guía (PDF)</a>
+    <figure class="photo" style="margin-left:0;margin-right:0">
+      <img src="img/producto.jpg?v=1.0.0" width="1600" height="1000" alt="FlightBox sobre un escritorio, mostrando un vuelo de Aerolíneas Argentinas de Aeroparque a Córdoba">
+    </figure>
+  </div>
+
+  <section class="blk" id="que-es">
+    <div class="wrap">
+      <p class="kicker">Qué es</p>
+      <h2>Mirá para arriba sin salir de tu casa.</h2>
+      <p class="sub">Cada vez que pasa una aeronave cerca, el FlightBox te cuenta todo sobre ella. Cuando el cielo está tranquilo, te muestra la hora y el clima del aeropuerto más cercano.</p>
+      <div class="grid g3">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+          <h3>Vuelos en vivo</h3>
+          <p>Ruta, aerolínea con su logo, foto de la aeronave, modelo y matrícula.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/></svg></div>
+          <h3>Datos de piloto</h3>
+          <p>Altitud, velocidad, velocidad vertical, rumbo, distancia y squawk, con un radar.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9z"/></svg></div>
+          <h3>Clima del aeropuerto</h3>
+          <p>El METAR del aeropuerto más cercano: viento, visibilidad, temperatura y presión.</p>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="card">
-    <h2>Actualizar con una microSD</h2>
-    <ol>
-      <li>Bajá <b>flightbox.bin</b> desde el botón de arriba.</li>
-      <li>Copialo a una microSD (formato FAT32), suelto, sin carpetas y con ese nombre exacto.</li>
-      <li>Apagá el FlightBox: desenchufalo y poné el interruptor en apagado.</li>
-      <li>Corré la tapa de atrás hacia abajo y poné la tarjeta.</li>
-      <li>Prendelo. Aparece «Actualizando desde SD» con una barra: no lo desenchufes.</li>
-      <li>Se reinicia solo con la versión nueva.</li>
-    </ol>
+
+  <section class="blk" id="como-funciona">
+    <div class="wrap">
+      <p class="kicker">Cómo funciona</p>
+      <h2>Lo enchufás y en 5 minutos está andando.</h2>
+      <p class="sub">No hace falta instalar nada ni crear cuentas. Solo necesitás tu celular y el Wi-Fi de tu casa.</p>
+      <div class="grid g3">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>Enchufalo</h3>
+          <p>En la pantalla aparece un código QR. Escanealo con la cámara del celular.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>Elegí tu Wi-Fi y tu ubicación</h3>
+          <p>Desde el celular elegís tu red, marcás dónde estás en el mapa y qué tan lejos querés mirar.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Mirá el cielo</h3>
+          <p>El FlightBox usa datos públicos de tráfico aéreo y te muestra cada aeronave que entra en tu radio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="pantallas">
+    <div class="wrap">
+      <p class="kicker">Qué muestra</p>
+      <h2 class="two"><span>Tres hojas por aeronave,</span> <span>y un radar cuando no pasa ninguna.</span></h2>
+      <div class="slider" aria-roledescription="carrusel" aria-label="Pantallas del FlightBox">
+        <div class="track" tabindex="0">
+          <div class="shot" role="group" aria-roledescription="slide" aria-label="1 de 4"><img src="img/pantalla-vuelo.png?v=1.0.0" width="724" height="397" alt="Pantalla del vuelo: ARG1132 de Aeroparque a Córdoba, con el progreso"><div><h3>1. El vuelo</h3><p>Aerolínea, origen, destino y cuánto le falta.</p></div></div>
+          <div class="shot" role="group" aria-roledescription="slide" aria-label="2 de 4"><img src="img/pantalla-aeronave.png?v=1.0.0" width="724" height="397" alt="Pantalla de la aeronave con foto, modelo y matrícula"><div><h3>2. La aeronave</h3><p>Foto real, modelo, matrícula y operador.</p></div></div>
+          <div class="shot" role="group" aria-roledescription="slide" aria-label="3 de 4"><img src="img/pantalla-datos.png?v=1.0.0" width="724" height="397" alt="Pantalla de datos: nivel de vuelo, velocidad, rumbo, distancia y radar"><div><h3>3. Los datos</h3><p>Nivel de vuelo, velocidad, rumbo, distancia, squawk y radar.</p></div></div>
+          <div class="shot" role="group" aria-roledescription="slide" aria-label="4 de 4"><img src="img/pantalla-sin-trafico.gif?v=1.0.0" width="651" height="357" alt="Pantalla sin tráfico: reloj, clima y un radar que gira"><div><h3>Sin tráfico</h3><p>La hora, el clima del aeropuerto y un radar que gira.</p></div></div>
+        </div>
+        <div class="ctrl">
+          <button class="arrow" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="dots" role="tablist"></div>
+          <button class="arrow" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="celular">
+    <div class="wrap">
+      <p class="kicker">Desde el celular</p>
+      <h2>Todo se maneja desde una página en tu celular.</h2>
+      <div class="split">
+        <div class="phone"><img src="img/celular.png?v=1.0.0" width="390" height="820" loading="lazy" alt="La web del FlightBox en el celular: mapa con las aeronaves cerca y la lista"></div>
+        <ul class="list">
+          <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Mapa en vivo</b><span>Mirá todas las aeronaves cerca y tocá una para verla en la pantalla.</span></div></li>
+          <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><div><b>Tu día en números</b><span>Cuántas pasaron, a qué hora y de qué aerolíneas.</span></div></li>
+          <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div><div><b>Modo noche</b><span>Baja el brillo o apaga la pantalla en el horario que elijas.</span></div></li>
+          <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>Avisos con luz</b><span>Te avisa cuando pasa una emergencia, una aeronave militar, una rara o una muy baja.</span></div></li>
+          <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><div><b>Siempre al día</b><span>FlightBoxOS se actualiza solo, de noche o cuando no hay tráfico.</span></div></li>
+          <li><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/></svg></div><div><b>Con batería</b><span>Lo podés mover de lugar sin desenchufarlo del todo. Se carga con USB-C.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="comprar">
+    <div class="wrap">
+      <div class="buy">
+        <div>
+          <p class="kicker">Comprar</p>
+          <h2>Muy pronto vas a poder tener el tuyo.</h2>
+          <ul>
+            <li>FlightBox armado y probado, listo para enchufar.</li>
+            <li>Con su soporte de escritorio.</li>
+            <li>Actualizaciones de FlightBoxOS incluidas.</li>
+          </ul>
+        </div>
+        <div class="side">
+          <span class="soon">Próximamente</span>
+          <div class="price">—</div>
+          <button class="btn pri" disabled>Comprar</button>
+          <p class="note">Todavía no está a la venta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="preguntas">
+    <div class="wrap">
+      <p class="kicker">Preguntas</p>
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Necesito una cuenta o una suscripción?</summary><p>No. El FlightBox usa datos públicos y gratuitos. Si querés que se actualice más seguido, podés cargar una cuenta gratis de OpenSky en Ajustes, pero no hace falta.</p></details>
+        <details><summary>¿Funciona en cualquier lugar?</summary><p>Funciona donde haya Wi-Fi con Internet. Qué tantas aeronaves ves depende del tráfico de tu zona y de la cobertura de las redes de datos públicas, que es muy buena cerca de las ciudades y los aeropuertos.</p></details>
+        <details><summary>¿Qué Wi-Fi necesita?</summary><p>Una red de 2,4 GHz, que es la que tienen casi todos los routers. Si tu router tiene dos nombres, elegí el que no dice «5G».</p></details>
+        <details><summary>¿Cuánto dura la batería?</summary><p>Unas 2 horas con la pantalla prendida. Está pensada para moverlo de lugar, no para dejarlo días sin enchufar.</p></details>
+        <details><summary>¿Cómo se actualiza?</summary><p>Solo, por Internet. Si alguna vez lo necesitás, también podés instalar una versión con una tarjeta microSD desde la <a href="descargas.html">página de descargas</a>.</p></details>
+      </div>
+    </div>
   </section>
 </main>
-<footer>FlightBox 1.0.0</footer>
+
+<footer>
+  <div class="wrap">
+    <span>FlightBox · FlightBoxOS v1.0.0</span>
+    <nav aria-label="Pie">
+      <a href="descargas.html">Descargas</a>
+      <a href="guia-flightbox.pdf?v=1.0.0">Guía de uso (PDF)</a>
+      <a href="https://opensky-network.org">Datos: OpenSky Network</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Marca en el menú la sección que se está viendo
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.links a[href^="#"]'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.blk'));
+  function marcar() {
+    var y = window.scrollY + window.innerHeight * 0.35, actual = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top + window.scrollY <= y) actual = s.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) actual = secs[secs.length - 1].id;
+    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + actual); });
+  }
+  window.addEventListener('scroll', marcar, { passive: true });
+  window.addEventListener('resize', marcar);
+  marcar();
+})();
+</script>
+<script>
+// Slide de pantallas: flechas, puntitos y deslizar con el dedo
+(function () {
+  var track = document.querySelector('.slider .track');
+  if (!track) return;
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = document.querySelector('.slider .dots');
+  var prev = document.querySelector('.arrow[data-dir="-1"]'), next = document.querySelector('.arrow[data-dir="1"]');
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Pantalla ' + (i + 1));
+    b.addEventListener('click', function () { ir(i); });
+    dots.appendChild(b);
+  });
+  function actual() {
+    var x = track.scrollLeft, best = 0, d = Infinity;
+    slides.forEach(function (s, i) { var dd = Math.abs(s.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = slides.length - 1;
+    return best;
+  }
+  function ir(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft });
+  }
+  function pintar() {
+    var i = actual();
+    Array.prototype.forEach.call(dots.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  }
+  prev.addEventListener('click', function () { ir(actual() - 1); });
+  next.addEventListener('click', function () { ir(actual() + 1); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual() - 1); }
+  });
+  var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(pintar, 60); }, { passive: true });
+  window.addEventListener('resize', pintar);
+  pintar();
+})();
+</script>
 </body>
 </html>
