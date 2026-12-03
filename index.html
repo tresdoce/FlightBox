@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlightBox · Descargas</title>
+<meta name="description" content="Descargá la última versión del FlightBox y la guía de uso.">
+<link rel="icon" href="icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e13;--card:#151922;--ring:#262d3a;--ink:#eef1f5;--mut:#9aa4b2;--cy:#3fc1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:var(--cy)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ring)}
+.hero img{display:block;width:100%;max-width:1100px;height:auto;margin:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+main{max-width:980px;margin:auto;padding:40px 20px 64px;display:grid;gap:24px}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;margin:0 0 12px}
+.lead{color:var(--mut);margin:8px 0 0;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--cy);color:#06141c}.btn.sec{border:1px solid var(--ring);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.meta{color:var(--mut);font-size:14px;margin:0}
+ol{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<div class="hero"><img src="header.png" alt="FlightBox: las aeronaves que pasan sobre tu casa, en tu escritorio"></div>
+<main>
+  <section>
+    <h1>Descargas</h1>
+    <p class="lead">El FlightBox se actualiza solo, una vez por día. Acá podés bajar la última versión para instalarla con una microSD y la guía de uso para imprimir.</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Última versión</h2>
+      <p class="meta">Versión <b>1.0.0</b> · publicada el 03/12/2026</p>
+      <a class="btn pri" href="https://github.com/tresdoce/FlightBox/releases/download/v1.0.0/flightbox.bin" download>Descargar flightbox.bin</a>
+      <a class="meta" href="https://github.com/tresdoce/FlightBox/releases">Ver todas las versiones</a>
+    </div>
+    <div class="card">
+      <h2>Guía de uso</h2>
+      <p class="meta">Primeros pasos, uso diario y mantenimiento. 2 páginas A4.</p>
+      <a class="btn sec" href="guia-flightbox.pdf">Abrir la guía (PDF)</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Actualizar con una microSD</h2>
+    <ol>
+      <li>Bajá <b>flightbox.bin</b> desde el botón de arriba.</li>
+      <li>Copialo a una microSD (formato FAT32), suelto, sin carpetas y con ese nombre exacto.</li>
+      <li>Apagá el FlightBox: desenchufalo y poné el interruptor en apagado.</li>
+      <li>Corré la tapa de atrás hacia abajo y poné la tarjeta.</li>
+      <li>Prendelo. Aparece «Actualizando desde SD» con una barra: no lo desenchufes.</li>
+      <li>Se reinicia solo con la versión nueva.</li>
+    </ol>
+  </section>
+</main>
+<footer>FlightBox 1.0.0</footer>
+</body>
+</html>
