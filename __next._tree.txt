@@ -1,6 +1,6 @@
 :HL["/FlightBox/_next/static/chunks/2dca4rm4xzgw-.css","style"]
 :HL["/FlightBox/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/FlightBox/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/FlightBox/img/celular.png?v=1.0.1","image"]
+:HL["/FlightBox/img/celular.png?v=1.0.0","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"xGsMt5SiouS1v1kkOVKYe","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"a5glP1Tdcwfszn-PozV-A","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
