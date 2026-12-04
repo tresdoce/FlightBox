@@ -1,0 +1,13 @@
+{
+  "name": "Avisos del FlightBox",
+  "short_name": "FlightBox",
+  "description": "Notificaciones de tu FlightBox: aeronaves especiales, batería y versiones nuevas.",
+  "display": "standalone",
+  "background_color": "#05070b",
+  "theme_color": "#05070b",
+  "lang": "es",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
