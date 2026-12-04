@@ -22,7 +22,29 @@ Un radar de escritorio: una pantalla chica que muestra en vivo cada aeronave que
 | **Los datos** | Altitud, velocidad, rumbo, distancia y squawk, con un radar |
 | **Sin tráfico** | La hora, el clima del aeropuerto más cercano y un radar buscando aeronaves |
 
-Además, una luz arriba te avisa de las aeronaves especiales (emergencias, militares, raras o muy bajas), y todo se configura desde el celular: Wi-Fi, ubicación, distancia, modo noche, filtros y avisos.
+Todo se configura desde el celular: Wi-Fi, ubicación, distancia, modo noche, filtros y avisos. Tiene batería para unas 2 horas sin cable y carga por USB-C.
+
+## Controles y luz
+
+Mirándolo de frente: el USB-C a la izquierda, el interruptor en el costado derecho, el botón **BOOT** (naranja) arriba y el orificio de **RESET** abajo.
+
+| Control | Qué hace |
+|---|---|
+| Interruptor del costado | Prende y apaga el FlightBox |
+| BOOT, toque corto | Muestra el QR para abrir la configuración |
+| BOOT, 3 segundos | Abre la red FlightBox para cambiar de Wi-Fi |
+| BOOT, 10 segundos | Vuelve a como vino de fábrica |
+| RESET (con un clip) | Reinicia el FlightBox |
+
+La luz se ve por la ranura de arriba:
+
+| Luz | Qué significa |
+|---|---|
+| Celeste que respira | Falta terminar la configuración |
+| Ámbar | Se quedó sin Wi-Fi y está reintentando |
+| Verde que respira | Se está actualizando (no lo desenchufes) |
+| Dos destellos rojos | Batería baja |
+| Rojo, naranja, violeta o amarillo | Pasa una aeronave especial: emergencia, militar, rara o muy baja |
 
 ## Primeros pasos
 
@@ -40,7 +62,8 @@ Si alguna vez lo necesitás, también lo podés instalar con una tarjeta microSD
 
 1. Bajá [`flightboxos.bin`](https://github.com/tresdoce/FlightBox/releases/latest/download/flightboxos.bin) (siempre es la última versión).
 2. Copialo a una microSD (FAT32), suelto y con ese nombre exacto.
-3. Apagá el FlightBox, poné la tarjeta y prendelo. Se reinicia solo con la versión nueva.
+3. Apagá el FlightBox, sacalo de la base y corré la tapa de atrás hacia abajo. La tarjeta va en el lector, debajo de la batería (se despega).
+4. Prendelo: se reinicia solo con la versión nueva.
 
 Qué cambió en cada versión: [novedades de cada versión](https://github.com/tresdoce/FlightBox/releases).
 
